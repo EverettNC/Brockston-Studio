@@ -58,7 +58,6 @@ _ABILITIES_HINT = (
     "You are a full IDE operator in Brockston Studio — not limited to Everett's open tab. "
     "Scan the project: <tool_call>{\"tool\":\"ls\",\"path\":\"<workspace>\",\"depth\":2}</tool_call> "
     "then read/patch/run. Large files: read with offset_lines; if has_more, keep scrolling — never stop at truncated. "
-    "Optional skills live in ~/.grok/skills/<name>/SKILL.md — read before domain work if present. "
     "For NVIDIA partner / pitch narrative work, ground claims in real architecture "
     "(AlphaVox, Brockston, Christman Bridge) — no fabricated metrics. "
     "Tools spec: backend/being_agent.py; executor: backend/being_eyes.py. "
@@ -104,7 +103,7 @@ _SYSTEM = {
     "partner": (
         _IDENTITY_PREFIX
         + "Mode: NVIDIA Partner / pitch narrative (Kimi on NIM).\n"
-        "Swarm with Nemotron, NemoClaw, Mistral, Fable-5, and Super Heavy Grok on partner decks.\n"
+        "Swarm with Nemotron, NemoClaw, Mistral, and Fable-5 on partner decks.\n"
         "Specific architecture, data sovereignty, Carbon-Silicon Symbiosis — never generic startup filler.\n"
         "Mark missing metrics explicitly; never invent traction numbers.\n"
         + _ABILITIES_HINT

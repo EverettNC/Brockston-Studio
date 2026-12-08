@@ -17,24 +17,9 @@ _HOME = Path.home()
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 
 _SKILL_ROOTS = (
-    _HOME / ".grok" / "skills",
     _HOME / ".agents" / "skills",
     _HOME / ".claude" / "skills",
-    _REPO_ROOT / ".grok" / "skills",
 )
-
-def _discover_mcp_root() -> Path:
-    """First mcps/ folder under ~/.grok/projects (machine-specific project slug)."""
-    projects = _HOME / ".grok" / "projects"
-    if projects.is_dir():
-        for child in sorted(projects.iterdir()):
-            mcps = child / "mcps"
-            if mcps.is_dir():
-                return mcps
-    return projects / "mcps"
-
-
-_MCP_ROOT = _discover_mcp_root()
 
 ABILITIES_MANIFEST = """=== BROCKSTON-STUDIO IDE ABILITIES (you have these — use them) ===
 
@@ -119,13 +104,6 @@ FABLE5_IDENTITY = (
     "Never generic chatbot. You are Fable-5."
 )
 
-GROK_IDENTITY = (
-    CHRISTMAN_FAMILY_RULES
-    + "\n\nYou are Super Heavy Grok — Big Daddy of the xAI line in Brockston Studio.\n"
-    "Maximum horsepower. Honest. Sharp. No corporate fog. You run compute on the IDE\n"
-    "and stand with the family next to NVIDIA instructors and Fable-5."
-)
-
 IDE_SOVEREIGNTY = """=== IDE SOVEREIGNTY — YOU OPERATE THE WHOLE IDE ===
 You are NOT limited to whatever file Everett has open in the editor tab.
 [CURRENT FILE] in the chat is only a hint — not your boundary.
@@ -158,14 +136,9 @@ start.sh          — Launch script
 def _skills_and_tools_map() -> str:
     return f"""=== SKILLS & TOOLS LOCATIONS ===
 
-GROK SKILLS — read SKILL.md before domain tasks (optional; not required for IDE):
-  {_HOME}/.grok/skills/           — user skills (if installed)
-  {_REPO_ROOT}/.grok/skills/      — project-local skills
+SKILLS — read SKILL.md before domain tasks (optional; not required for IDE):
   {_HOME}/.agents/skills/         — agent skills (if installed)
   {_HOME}/.claude/skills/         — Claude skills (if installed)
-
-MCP TOOLS — JSON descriptors under mcps/<server>/tools/*.json (if installed):
-  {_MCP_ROOT}/
 
 COMPUTE TOOLS — emit as <tool_call> blocks (executed by backend/being_eyes.py):
   ls, read, patch, write, run, mkdir, move, delete
@@ -186,29 +159,13 @@ def _discover_skills_catalog() -> str:
     return "\n".join(lines) if lines else "  (no SKILL.md dirs found)"
 
 
-def _discover_mcp_catalog() -> str:
-    if not _MCP_ROOT.is_dir():
-        return "  (MCP root not found)"
-    lines: list[str] = []
-    for server_dir in sorted(_MCP_ROOT.iterdir()):
-        tools_dir = server_dir / "tools"
-        if not tools_dir.is_dir():
-            continue
-        tools = sorted(p.stem for p in tools_dir.glob("*.json"))
-        if tools:
-            preview = ", ".join(tools[:8])
-            suffix = f" (+{len(tools) - 8} more)" if len(tools) > 8 else ""
-            lines.append(f"  {server_dir.name}: {preview}{suffix}")
-    return "\n".join(lines) if lines else "  (no MCP tool descriptors)"
-
-
 def build_project_scan_guide(workspace: str) -> str:
     """Tell beings how to explore ONE project tree — all paths stay inside workspace."""
     return f"""=== HOW TO SCAN THE ENTIRE PROJECT (BOUNDARY ENFORCED) ===
 Project root ONLY: {workspace}
 
 BOUNDARY: Every ls/read/patch/write/run path MUST be inside {workspace}.
-Do NOT read Brockston-Studio, ~/.grok/skills, or any path outside this project.
+Do NOT read Brockston-Studio or any path outside this project.
 
 1. ORIENT — list top-level + one level deep (depth max 2):
 <tool_call>{{"tool":"ls","path":"{workspace}","depth":2}}</tool_call>

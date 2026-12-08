@@ -62,11 +62,9 @@ Project scan workflow (use before answering "where is X?" or "what's in this rep
   1. ls workspace root depth=2
   2. ls backend/, frontend/, scripts/ as needed
   3. read specific files; run rg/grep to search
-  4. read ~/.grok/skills/<name>/SKILL.md for domain playbooks (optional)
 
 Key paths (use STUDIO_WORKSPACE / workspace root — not random home subfolders):
   backend/being_agent.py, being_eyes.py, being_context.py, voice_command_loop.py
-  Skills (optional): ~/.grok/skills/  |  MCP: ~/.grok/projects/*/mcps/
 
 "Domain: neurodivergency" (if present) is a teaching topic — NOT a directory. Never ls frontend-neurodivergency or invent domain paths.
 
@@ -731,7 +729,7 @@ def _scoped_agent_prompt(scope_root: Optional[str]) -> str:
         f"=== REVIEW BOUNDARY (NON-NEGOTIABLE) ===\n"
         f"Project root: {scope_root}\n"
         f"Every tool path MUST be inside {scope_root}.\n"
-        f"Do NOT access Brockston-Studio, ~/.grok, or other projects.\n"
+        f"Do NOT access Brockston-Studio or other projects.\n"
         f"Valid tools: ls, read, run, patch, write only. For search use run+rg, not {{\"tool\":\"rg\"}}.\n"
         f"Do not invent file paths — ls first, then read files that exist.\n"
         f"REVIEW WORKFLOW:\n"

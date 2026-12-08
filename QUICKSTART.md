@@ -130,7 +130,7 @@ python -m uvicorn main:app --host 127.0.0.1 --port 5055
 
 **Monaco editor blank** — CDN blocked on your network; check browser console.
 
-**Beings reference skills paths that don't exist** — Normal on a fresh install. Beings still work; optional Grok/Cursor skill folders are Everett's local tooling, not required for the IDE.
+**Beings reference skills paths that don't exist** — Normal on a fresh install. Beings still work; optional Cursor skill folders are Everett's local tooling, not required for the IDE.
 
 ---
 
