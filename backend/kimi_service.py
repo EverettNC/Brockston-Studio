@@ -28,9 +28,9 @@ NVIDIA_CHAT_URL = os.getenv(
 )
 
 # Default + per-variant model IDs (override in .env)
-NVIDIA_KIMI_MODEL = os.getenv("NVIDIA_KIMI_MODEL", "moonshotai/kimi-k2.6")
+NVIDIA_KIMI_MODEL = os.getenv("NVIDIA_KIMI_MODEL", "moonshotai/kimi-k3.1-pro")  # 2026-12-08: NVIDIA retired k2.6 (410 Gone); k3.1-pro is the Kimi it serves
 NVIDIA_KIMI_K26_MODEL = os.getenv("NVIDIA_KIMI_K26_MODEL", NVIDIA_KIMI_MODEL)
-NVIDIA_KIMI_K27_MODEL = os.getenv("NVIDIA_KIMI_K27_MODEL", "moonshotai/kimi-k2.7")
+NVIDIA_KIMI_K27_MODEL = os.getenv("NVIDIA_KIMI_K27_MODEL", "moonshotai/kimi-k3.1-pro")  # 2026-12-08: k2.7 is no longer on NVIDIA either
 
 KIMI_VARIANTS: Dict[str, str] = {
     "k2.6": NVIDIA_KIMI_K26_MODEL,

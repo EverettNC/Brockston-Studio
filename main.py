@@ -334,7 +334,10 @@ async def _run_project_review(
     )
     instructor = (instructor or "family").lower()
     if instructor == "auto":
-        if _kimi_svc and _kimi_svc.is_available:
+        # Everett 2026-12-08 9:02 AM: "They run on their own key." Nemotron's key works; Kimi's 401s.
+        if _nemo_svc:
+            instructor = "nemotron"
+        elif _kimi_svc and _kimi_svc.is_available:
             instructor = "kimi27"
         elif _nemoclaw_svc:
             instructor = "nemoclaw"

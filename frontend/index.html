@@ -736,6 +736,8 @@
             border: 1px solid #40E0D0 !important;
             box-shadow: 0 0 8px rgba(64, 224, 208, 0.35);
         }
+        /* Everett, 2026-12-08 8:58 AM: "delete Mistral... Gone." Hidden, code kept. */
+        #inst-mistral { display: none !important; }
         #inst-mistral { color: #ff7f4d !important; }
         #inst-mistral.active {
             background: #1a1008 !important;
@@ -2825,6 +2827,7 @@
             },
 
             _isAvailable: function(key) {
+                if (key === 'mistral') return false; // Everett 2026-12-08: Mistral off the board
                 const live = this._healthInstructors[key];
                 if (!live) return key === 'family' || key === 'auto';
                 if (live.backend === 'offline') return false;
@@ -2881,6 +2884,7 @@
             },
 
             setInstructor: function(instructorKey, opts = {}) {
+                if (instructorKey === 'mistral') instructorKey = 'auto'; // Everett 2026-12-08: Mistral off the board
                 const announce = opts.announce !== false;
                 const instructor = this.instructors[instructorKey] || this.instructors['family'];
                 this.currentInstructor = instructorKey;
